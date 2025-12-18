@@ -37,7 +37,7 @@ function addABookButtonListener() {
     formDialog.close();
     titleInput.value = "";
     authorInput.value = "";
-    readInput.checked = "";
+    readInput.checked = false;
   });
 }
 
