@@ -1,14 +1,12 @@
 "use strict";
 let myLibrary = [];
 
-function Book(title, author, read) {
-  if (!new.target) {
-    throw new Error("Book Function used without new");
+class Book {
+  constructor(title,author,read) {
+    this.title = title;
+    this.author = author;
+    this.read = read;
   }
-  this.id = crypto.randomUUID();
-  this.title = title;
-  this.author = author;
-  this.read = read;
 }
 
 function addABook(title, author, read) {
