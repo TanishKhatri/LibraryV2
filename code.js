@@ -1,5 +1,5 @@
 "use strict";
-const myLibrary = [];
+let myLibrary = [];
 
 function Book(title, author, read) {
   if (!new.target) {
@@ -34,10 +34,16 @@ function addABookButtonListener() {
 
     addABook(titleInput.value, authorInput.value, readInput.checked);
     addTheBooksToBookGrid();
+    formDialog.close();
+    titleInput.value = "";
+    authorInput.value = "";
+    readInput.checked = "";
   });
 }
 
 function addTheBooksToBookGrid() {
+  let bookGrid = document.querySelector(".bookGrid");
+  bookGrid.querySelectorAll(".book").forEach(book => book.remove());
   let addBookButton = document.querySelector(".addCard");
   for(let book of myLibrary) {
     let newBookTemplate = document.querySelector(".bookTemplate");
@@ -57,10 +63,17 @@ function addTheBooksToBookGrid() {
     });
 
     let trash = newBook.querySelector(".trash");
-    trash.addEventListener("click", ()=> {
-      newBook.remove();
-    });
 
+    addBookButton.before(newBook);
+  
+    console.log(trash);
+    trash.addEventListener("click", (e)=> {
+      console.log(myLibrary);
+      const index = myLibrary.indexOf(book);
+      myLibrary.splice(index, 1);
+      console.log(myLibrary);
+      e.target.closest(".book").remove();
+    });
   }
 }
 
