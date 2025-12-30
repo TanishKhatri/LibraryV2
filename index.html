@@ -10,7 +10,7 @@
 <body>
   <dialog id="addABookForm">
     <form>
-      <div class="formInput">
+      <div class="formInput" method="dialog">
         <label for="titleInput">Title:</label>
         <input type="text" name="title" id="titleInput" required>
       </div>
@@ -22,6 +22,7 @@
         <label for="authorInput">Have you read this Book? </label>
         <input type="checkbox" name="read" id="readInput">
       </div>
+      <span class="errorMessage hidden"></span>
       <button class="submit" type="submit">Submit</button>
     </form>
   </dialog>

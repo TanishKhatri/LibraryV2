@@ -130,3 +130,17 @@ form {
   display: initial;
   opacity: 0.5;
 }
+
+.errorMessage.hidden {
+  display: none;
+}
+
+.errorMessage {
+  display: block;
+  align-items: flex-start;
+  color: red;
+  font-weight: bold;
+  font-size: 1.05rem;
+  margin: 10px 0px; 
+  text-align: left;
+}

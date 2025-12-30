@@ -14,6 +14,35 @@ function addABook(title, author, read) {
   myLibrary.push(newBook);
 }
 
+//Controls errorMessage Functionality
+function errorMessageController() {
+  const titleInput = document.querySelector("#titleInput");
+  const authorInput = document.querySelector("#authorInput");
+  const errorMessage = document.querySelector(".errorMessage");
+
+  titleInput.addEventListener("input", () => {
+    if(titleInput.validity.valueMissing) {
+      errorMessage.textContent = `Title cannot be Empty!`;
+      errorMessage.classList.remove("hidden");
+    } else {
+      errorMessage.textContent = "";
+      errorMessage.classList.add("hidden");
+    }
+  });
+
+  authorInput.addEventListener("input", () => {
+    if(authorInput.validity.valueMissing) {
+      errorMessage.textContent = `Author cannot be Empty!`;
+      errorMessage.classList.remove("hidden");
+    } else {
+      errorMessage.textContent = "";
+      errorMessage.classList.add("hidden");
+    }
+  });
+}
+
+errorMessageController();
+
 function addABookButtonListener() {
   let addCardButton = document.querySelector(".addCard");
   let formDialog = document.querySelector("#addABookForm");
@@ -29,6 +58,10 @@ function addABookButtonListener() {
     let titleInput = document.querySelector("#titleInput");
     let authorInput = document.querySelector("#authorInput");
     let readInput = document.querySelector("#readInput");
+
+    if (!(titleInput.checkValidity() && authorInput.checkValidity() && readInput.checkValidity())) {
+      return;
+    }
 
     addABook(titleInput.value, authorInput.value, readInput.checked);
     addTheBooksToBookGrid();
